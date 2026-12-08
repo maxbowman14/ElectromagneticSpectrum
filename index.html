@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electromagnetic Spectrum Explorer</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    padding:20px;
+}
+
+.container{
+    width:min(1400px,100%);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.spectrum-wrapper{
+    position:relative;
+    width:100%;
+}
+
+.spectrum-image{
+    width:100%;
+    display:block;
+    border-radius:8px;
+    box-shadow:0 4px 12px rgba(0,0,0,.25);
+}
+
+.hotspot{
+    position:absolute;
+    border:none;
+    background:rgba(0,0,0,0);
+    cursor:pointer;
+    transition:.2s;
+}
+
+.hotspot:hover{
+    background:rgba(255,255,0,.25);
+    outline:3px solid gold;
+}
+
+.hotspot:focus{
+    outline:3px solid gold;
+    background:rgba(255,255,0,.25);
+}
+
+/* Approximate positions for each wave type */
+
+.radio{
+    left:16%;
+    top:19%;
+    width:10%;
+    height:48%;
+}
+
+.microwave{
+    left:31%;
+    top:19%;
+    width:10%;
+    height:48%;
+}
+
+.infrared{
+    left:46%;
+    top:19%;
+    width:8%;
+    height:48%;
+}
+
+.visible{
+    left:57%;
+    top:19%;
+    width:7%;
+    height:48%;
+}
+
+.ultraviolet{
+    left:67%;
+    top:19%;
+    width:8%;
+    height:48%;
+}
+
+.xray{
+    left:79%;
+    top:19%;
+    width:7%;
+    height:48%;
+}
+
+.gamma{
+    left:89%;
+    top:19%;
+    width:8%;
+    height:48%;
+}
+
+/* Modal */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.modal-content{
+    background:white;
+    max-width:700px;
+    width:100%;
+    border-radius:12px;
+    padding:25px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:15px;
+    top:10px;
+    font-size:30px;
+    cursor:pointer;
+}
+
+#waveTitle{
+    margin-bottom:10px;
+    color:#1a237e;
+}
+
+#waveFacts{
+    margin-top:15px;
+}
+
+#waveFacts li{
+    margin-bottom:8px;
+}
+
+.instructions{
+    text-align:center;
+    margin-bottom:10px;
+    font-size:1.1rem;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Electromagnetic Spectrum Explorer</h1>
+<div class="instructions">
+Click a radiation type to learn more.
+</div>
+
+<div class="spectrum-wrapper">
+
+    <img src="image.png" alt="Electromagnetic Spectrum" class="spectrum-image">
+
+    <button class="hotspot radio" data-wave="radio"></button>
+    <button class="hotspot microwave" data-wave="microwave"></button>
+    <button class="hotspot infrared" data-wave="infrared"></button>
+    <button class="hotspot visible" data-wave="visible"></button>
+    <button class="hotspot ultraviolet" data-wave="ultraviolet"></button>
+    <button class="hotspot xray" data-wave="xray"></button>
+    <button class="hotspot gamma" data-wave="gamma"></button>
+
+</div>
+
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+
+        <h2 id="waveTitle"></h2>
+        <p id="waveDescription"></p>
+
+        <ul id="waveFacts"></ul>
+    </div>
+</div>
+
+<script>
+
+const waveData = {
+
+radio:{
+title:"Radio Waves",
+description:"Radio waves have the longest wavelengths and lowest frequencies in the electromagnetic spectrum.",
+facts:[
+"Used for radio broadcasting and communication.",
+"Can travel long distances through Earth's atmosphere.",
+"Wavelengths can be hundreds to thousands of meters long.",
+"Lowest energy electromagnetic waves."
+]
+},
+
+microwave:{
+title:"Microwaves",
+description:"Microwaves have shorter wavelengths and higher frequencies than radio waves.",
+facts:[
+"Used in microwave ovens.",
+"Used for Wi-Fi, satellites, and radar.",
+"Can penetrate clouds and light rain.",
+"Higher energy than radio waves."
+]
+},
+
+infrared:{
+title:"Infrared Radiation",
+description:"Infrared radiation is commonly associated with heat energy.",
+facts:[
+"Humans feel infrared as warmth.",
+"Used in thermal cameras and remote controls.",
+"Emitted by warm objects.",
+"Between microwaves and visible light."
+]
+},
+
+visible:{
+title:"Visible Light",
+description:"Visible light is the small portion of the electromagnetic spectrum detectable by human eyes.",
+facts:[
+"Contains all colors of the rainbow.",
+"Allows humans to see their surroundings.",
+"Wavelengths range roughly 400–700 nm.",
+"Used in cameras, microscopes, and telescopes."
+]
+},
+
+ultraviolet:{
+title:"Ultraviolet Radiation",
+description:"Ultraviolet radiation has more energy than visible light.",
+facts:[
+"Produced by the Sun.",
+"Can cause sunburn.",
+"Used for sterilization and black lights.",
+"Can damage DNA with excessive exposure."
+]
+},
+
+xray:{
+title:"X-Rays",
+description:"X-rays are high-energy electromagnetic waves capable of penetrating soft tissue.",
+facts:[
+"Used in medical imaging.",
+"Bones absorb more X-rays than surrounding tissue.",
+"Can pass through many materials.",
+"Requires shielding for safety."
+]
+},
+
+gamma:{
+title:"Gamma Rays",
+description:"Gamma rays have the shortest wavelengths and highest energy.",
+facts:[
+"Produced by radioactive materials and cosmic events.",
+"Used in cancer treatment.",
+"Extremely penetrating and energetic.",
+"Highest frequency electromagnetic waves."
+]
+}
+
+};
+
+const modal = document.getElementById("modal");
+const title = document.getElementById("waveTitle");
+const description = document.getElementById("waveDescription");
+const facts = document.getElementById("waveFacts");
+
+document.querySelectorAll(".hotspot").forEach(button => {
+
+button.addEventListener("click", () => {
+
+const wave = waveData[button.dataset.wave];
+
+title.textContent = wave.title;
+description.textContent = wave.description;
+
+facts.innerHTML = "";
+
+wave.facts.forEach(fact=>{
+const li=document.createElement("li");
+li.textContent=fact;
+facts.appendChild(li);
+});
+
+modal.style.display="flex";
+
+});
+
+});
+
+document.querySelector(".close").addEventListener("click",()=>{
+modal.style.display="none";
+});
+
+modal.addEventListener("click",(e)=>{
+if(e.target===modal){
+modal.style.display="none";
+}
+});
+
+</script>
+
+</body>
+</html>
