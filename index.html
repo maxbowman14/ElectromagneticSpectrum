@@ -20,14 +20,122 @@ gamma:{name:'Gamma rays',color:'#ff6e7c',length:'Typically shorter than about 0.
 // RESOURCE EDITOR: Add your research links below. Each wave can have any number.
 // Example: radio:[{title:'Radio wave investigation',url:'https://example.org/radio'}]
 // Replace example.org with your real classroom resource URL. Empty lists show a helpful placeholder.
-const researchResources={
- radio:[{title:'NASA: Radio Waves',url:'https://science.nasa.gov/ems/'},{title:'NASA: Electromagnetic Spectrum Overview',url:'https://imagine.gsfc.nasa.gov/science/toolbox/emspectrum1.html'},{title:'YouTube: Heinrich Hertz radio waves experiment - The discoery of radio waves',url:'https://www.youtube.com/watch?v=RREbbMyehZM'}],
- microwave:[{title:'NASA: Microwaves',url:'https://science.nasa.gov/ems/'},{title:'NASA: Spectrum Tour (videos and reading)',url:'https://science.nasa.gov/ems/'},{title:'YouTube: An easy to understand explanation of how microwaves', url:'https://www.youtube.com/watch?v=xDM_Gkpplck'}],
- infrared:[{title:'NASA: Infrared Waves',url:'https://science.nasa.gov/ems/'},{title:'NASA: Spectrum Tour',url:'https://science.nasa.gov/ems/'},{title:'YouTube: NASA | Exploring Energy: Infrared',url:'https://www.youtube.com/watch?v=zmiU5tJRJd4'}],
- visible:[{title:'NASA: Visible Light',url:'https://science.nasa.gov/ems/'},{title:'NASA: Spectroscopy 101',url:'https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-light-and-matter/'},[title:'YouTube: Visible Light and Color',url:'https://www.youtube.com/watch?v=Y0BKTq9jsEI'}],
- ultraviolet:[{title:'NASA: Ultraviolet Waves',url:'https://science.nasa.gov/ems/'},{title:'NASA: Spectrum Tour',url:'https://science.nasa.gov/ems/'},{title:'YoutTube: UV Radiation: WHOs Science in 5',url='https://www.youtube.com/watch?v=JfaE32tsTTI'],
- xray:[{title:'NASA: X-Rays',url:'https://science.nasa.gov/ems/'},{title:'FDA: How Medical X-Ray Imaging Works',url:'https://www.fda.gov/radiation-emitting-products/medical-imaging/medical-x-ray-imaging'},{title:'How X-rays see through your skin',url:'https://www.youtube.com/watch?v=gsV7SJDDCY4'}],
- gamma:[{title:'NASA: Gamma Rays',url:'https://science.nasa.gov/ems/'},{title:'NASA: Imagine the Universe Spectrum',url:'https://imagine.gsfc.nasa.gov/science/toolbox/emspectrum1.html'},{title:'YouTube: Gamma Radiation for medical imaging',url:'https://youtu.be/ghzQj_E3A-g?si=zygE0-FTXK6ELVp6']
+const researchResources = {
+
+  "technology": [
+    {
+      title: "Global E-Waste Monitor",
+      url: "https://ewastemonitor.info/",
+      description: "Explore global electronic waste and recycling."
+    },
+    {
+      title: "U.S. Geological Survey: Critical Minerals",
+      url: "https://www.usgs.gov/centers/national-minerals-information-center",
+      description: "Research rare earth elements and critical minerals."
+    }
+  ],
+
+  "algal-blooms": [
+    {
+      title: "EPA: Harmful Algal Blooms",
+      url: "https://www.epa.gov/habs",
+      description: "Learn what causes harmful algal blooms and how they affect ecosystems."
+    },
+    {
+      title: "NOAA: Harmful Algal Blooms",
+      url: "https://oceanservice.noaa.gov/hazards/hab/",
+      description: "Explore the environmental impacts of harmful algal blooms."
+    }
+  ],
+
+  "greenhouse-gases": [
+    {
+      title: "Our World in Data: Greenhouse Gas Emissions",
+      url: "https://ourworldindata.org/greenhouse-gas-emissions",
+      description: "Explore graphs and data about greenhouse gas emissions."
+    },
+    {
+      title: "NOAA: History of Atmospheric Carbon Dioxide",
+      url: "https://gml.noaa.gov/ccgg/trends/history.html",
+      description: "Investigate how atmospheric carbon dioxide has changed over time."
+    },
+    {
+      title: "NASA: Climate Change",
+      url: "https://science.nasa.gov/climate-change/",
+      description: "Explore evidence of climate change and its causes."
+    }
+  ],
+
+  "plastic-pollution": [
+    {
+      title: "NOAA Marine Debris Program",
+      url: "https://marinedebris.noaa.gov/",
+      description: "Research plastic pollution and its effects on marine ecosystems."
+    },
+    {
+      title: "Our World in Data: Plastic Pollution",
+      url: "https://ourworldindata.org/plastic-pollution",
+      description: "Analyze data about plastic production, waste, and pollution."
+    }
+  ],
+
+  "industrial-agriculture": [
+    {
+      title: "EPA: Nutrient Pollution",
+      url: "https://www.epa.gov/nutrientpollution",
+      description: "Investigate how fertilizer runoff affects water quality."
+    },
+    {
+      title: "USDA: Natural Resources Conservation Service",
+      url: "https://www.nrcs.usda.gov/",
+      description: "Explore farming practices that protect soil and water."
+    }
+  ],
+
+  "fast-fashion": [
+    {
+      title: "Earth.Org: Fast Fashion",
+      url: "https://earth.org/fast-fashions-detrimental-effect-on-the-environment/",
+      description: "Investigate the environmental consequences of fast fashion."
+    },
+    {
+      title: "UN Environment Programme",
+      url: "https://www.unep.org/",
+      description: "Explore environmental problems associated with textile production and waste."
+    }
+  ],
+
+  "data-centers": [
+    {
+      title: "International Energy Agency",
+      url: "https://www.iea.org/",
+      description: "Research electricity demand and energy consumption associated with data centers."
+    },
+    {
+      title: "U.S. Department of Energy",
+      url: "https://www.energy.gov/",
+      description: "Explore energy efficiency and technologies that reduce electricity consumption."
+    }
+  ],
+
+  "wild-card": [
+    {
+      title: "NASA Earth Observatory",
+      url: "https://earthobservatory.nasa.gov/",
+      description: "Discover environmental issues using satellite imagery and scientific research."
+    },
+    {
+      title: "EPA Environmental Topics",
+      url: "https://www.epa.gov/environmental-topics",
+      description: "Explore environmental problems and possible solutions."
+    },
+    {
+      title: "NOAA Education",
+      url: "https://www.noaa.gov/education",
+      description: "Find environmental science topics and research resources."
+    }
+  ]
+
 };
 function showResearchLinks(key){
  const box=document.getElementById('researchLinks');box.replaceChildren();
